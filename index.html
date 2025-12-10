@@ -1,0 +1,1274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cancer Awareness & Support</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0c1020;
+      --primary: #ff4fa3;
+      --primary-soft: rgba(255, 79, 163, 0.12);
+      --accent: #7f5af0;
+      --text: #f8f9ff;
+      --muted: #b6b9d5;
+      --card: rgba(17, 24, 48, 0.95);
+      --border: rgba(255, 255, 255, 0.08);
+      --error: #ff6b6b;
+      --success: #2ecc71;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.65);
+      --radius-xl: 18px;
+      --radius-full: 999px;
+      --transition: 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #182237 0, #050816 52%, #02000a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 8, 22, 0.9),
+        rgba(5, 8, 22, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 20% 20%, #ffd1ea 0, #ff4fa3 35%, #7f5af0 88%);
+      box-shadow: 0 8px 30px rgba(255, 79, 163, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      font-size: 20px;
+      color: #050816;
+    }
+
+    .logo-text-main {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color var(--transition);
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 79, 163, 0.7);
+      font-size: 13px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 79, 163, 0.16),
+        rgba(127, 90, 240, 0.12)
+      );
+      box-shadow: 0 10px 28px rgba(255, 79, 163, 0.35);
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border var(--transition);
+    }
+
+    .nav-cta span {
+      font-size: 16px;
+      transform: translateY(1px);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 79, 163, 0.3),
+        rgba(127, 90, 240, 0.3)
+      );
+      box-shadow: 0 14px 38px rgba(255, 79, 163, 0.55);
+      border-color: #ffd1ea;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 18px 70px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 79, 163, 0.18);
+      border: 1px solid rgba(255, 79, 163, 0.55);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #ffd8ef;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff 0, #ffd1ea 40%, #ff4fa3 90%);
+      box-shadow: 0 0 16px rgba(255, 79, 163, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.13;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #ff9ad0, #ff4fa3, #ffd1ea);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 20px;
+    }
+
+    .hero-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .hero-pill {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(10, 16, 40, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hero-pill strong {
+      color: #fef3ff;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .hero-pill-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 10px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 11px 18px;
+      border-radius: var(--radius-full);
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--primary), #ff9ad0);
+      box-shadow: 0 14px 36px rgba(255, 79, 163, 0.6);
+      color: #050816;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .btn-primary span {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(255, 79, 163, 0.8);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      padding: 10px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(7, 10, 28, 0.7);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background var(--transition), border var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(18, 25, 60, 0.95);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid rgba(127, 90, 240, 0.8);
+      box-shadow: 0 0 16px rgba(127, 90, 240, 0.9);
+    }
+
+    /* Hero banner / visual */
+    .hero-visual {
+      position: relative;
+      min-height: 260px;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 0, #ffc8e7 0, transparent 58%),
+        radial-gradient(circle at 90% 10%, #8d7af7 0, transparent 60%),
+        radial-gradient(circle at 0 90%, #3b82f6 0, transparent 50%),
+        radial-gradient(circle at 100% 100%, #5eead4 0, transparent 50%),
+        linear-gradient(145deg, #050816, #111827);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      isolation: isolate;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1584466977773-e625c37cdd50?auto=format&fit=crop&w=1100&q=80");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.21;
+      mix-blend-mode: screen;
+    }
+
+    .hero-visual-card {
+      position: relative;
+      z-index: 1;
+      max-width: 90%;
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.16) 0, rgba(9, 9, 18, 0.92) 58%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(18px);
+      color: #f9f5ff;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-visual-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(24, 35, 78, 0.9);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #e5e7ff;
+      margin-bottom: 10px;
+    }
+
+    .hero-visual-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .hero-visual-line {
+      font-size: 12px;
+      color: #e5e7ff;
+      opacity: 0.92;
+      margin-bottom: 10px;
+    }
+
+    .hero-visual-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-visual-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #bbf7d0;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff 0, #a7f3d0 40%, #22c55e 100%);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-visual-chip {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.3);
+      color: #e0f2fe;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px 50px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge-soft {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #e5e7eb;
+    }
+
+    /* Awareness cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 18px 16px;
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e5e7eb;
+    }
+
+    .pill-primary {
+      border-color: rgba(255, 79, 163, 0.78);
+      background: rgba(255, 79, 163, 0.12);
+      color: #ffe4f3;
+    }
+
+    /* Real-time section */
+    .realtime-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .realtime-side {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .realtime-card {
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(24, 33, 77, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 13px 38px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .realtime-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #c4b5fd;
+    }
+
+    .realtime-quote {
+      font-size: 14px;
+      font-weight: 500;
+      color: #e5e7ff;
+      min-height: 52px;
+    }
+
+    .realtime-author {
+      font-size: 12px;
+      color: #a5b4fc;
+      margin-top: 4px;
+    }
+
+    .realtime-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .realtime-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .realtime-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.9);
+    }
+
+    .realtime-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background var(--transition), color var(--transition), border var(--transition), transform var(--transition);
+    }
+
+    .btn-sm:hover {
+      background: rgba(30, 64, 175, 0.95);
+      border-color: rgba(191, 219, 254, 0.85);
+      color: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .status-text {
+      min-height: 16px;
+      font-size: 10px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .status-text.error {
+      color: var(--error);
+    }
+
+    .status-text.success {
+      color: var(--success);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-info-item {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .contact-info-item strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .required-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.16);
+      background: rgba(15, 23, 42, 0.98);
+      margin-left: 6px;
+      color: #cbd5f5;
+    }
+
+    input,
+    textarea {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--text);
+      outline: none;
+      transition: border var(--transition), box-shadow var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(255, 79, 163, 0.9);
+      box-shadow: 0 0 0 1px rgba(255, 79, 163, 0.55);
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      max-height: 230px;
+    }
+
+    .helper-text {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .error-text {
+      font-size: 11px;
+      color: var(--error);
+      min-height: 14px;
+    }
+
+    .form-footer {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 4px;
+      justify-content: space-between;
+    }
+
+    .form-status {
+      font-size: 11px;
+      min-height: 16px;
+    }
+
+    .form-status.ok {
+      color: var(--success);
+    }
+
+    .form-status.fail {
+      color: var(--error);
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.26);
+      margin-top: 40px;
+      padding: 16px 18px 20px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer span {
+      color: #f9a8d4;
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 30px;
+      }
+
+      .hero-visual {
+        order: -1;
+        min-height: 230px;
+      }
+
+      .info-grid,
+      .realtime-layout,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav {
+        padding-inline: 12px;
+      }
+
+      .hero {
+        padding-inline: 14px;
+      }
+
+      .section {
+        padding-inline: 14px;
+      }
+
+      .hero-summary {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        justify-content: center;
+      }
+
+      .card {
+        padding: 15px 12px;
+      }
+    }
+
+    /* Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeInUp 0.7s ease forwards;
+    }
+
+    .fade-in.delay-1 {
+      animation-delay: 0.12s;
+    }
+
+    .fade-in.delay-2 {
+      animation-delay: 0.22s;
+    }
+
+    .fade-in.delay-3 {
+      animation-delay: 0.34s;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <div class="nav">
+        <div class="logo-wrap">
+          <div class="logo-icon">CA</div>
+          <div>
+            <div class="logo-text-main">CancerAware</div>
+            <div class="logo-text-sub">Listen · Support · Stand Together</div>
+          </div>
+        </div>
+
+        <nav>
+          <ul>
+            <li><a href="#awareness">Awareness</a></li>
+            <li><a href="#realtime">Live Messages</a></li>
+            <li><a href="#contact">Need Support?</a></li>
+          </ul>
+        </nav>
+
+        <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Talk to us <span>➜</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="hero-copy fade-in">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            You are not alone
+          </div>
+          <h1 class="hero-title">
+            A small <span>message of hope</span>,<br />
+            a meaningful step toward healing.
+          </h1>
+          <p class="hero-tagline">
+            Cancer is not just a diagnosis; it is a journey that touches families, careers and
+            emotions. Awareness, timely checkups and the right support network can improve both
+            outcomes and quality of life.
+          </p>
+
+          <div class="hero-summary">
+            <div class="hero-pill">
+              <div class="hero-pill-tag">01 · Awareness</div>
+              <div>
+                <strong>Early action, better chances</strong><br />
+                Many cancers respond better when detected at an early stage.
+              </div>
+            </div>
+            <div class="hero-pill">
+              <div class="hero-pill-tag">02 · Support</div>
+              <div>
+                <strong>Care beyond treatment</strong><br />
+                Emotional support is as important as medical care.
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('realtime').scrollIntoView({behavior:'smooth'})">
+              Read a live message of hope <span>❤</span>
+            </button>
+
+            <button class="btn-ghost" onclick="document.getElementById('awareness').scrollIntoView({behavior:'smooth'})">
+              <span class="btn-ghost-dot"></span>
+              Learn key warning indicators
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner image / visual -->
+        <div class="hero-visual fade-in delay-1" aria-hidden="true">
+          <div class="hero-visual-card">
+            <div class="hero-visual-tag">
+              🎗 Evidence-informed awareness
+            </div>
+            <div class="hero-visual-title">
+              “Regular screening is a practical form of self-respect.”
+            </div>
+            <div class="hero-visual-line">
+              Health agencies consistently highlight that when cancer is found early, more treatment
+              options are available and survival rates can improve. Checking in with your body is a
+              strong and responsible choice.
+            </div>
+            <div class="hero-visual-meta">
+              <div class="hero-visual-status">
+                <span class="status-dot"></span>
+                <span>Early detection · Better outcomes</span>
+              </div>
+              <div class="hero-visual-chip">
+                <span>♡</span>
+                <span>Science, empathy and support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Awareness section -->
+      <section class="section" id="awareness">
+        <div class="section-header fade-in delay-1">
+          <div>
+            <h2 class="section-title">Why cancer awareness truly matters</h2>
+            <p class="section-subtitle">
+              Global health organisations consistently identify cancer as one of the leading causes of
+              death. Awareness turns fear into informed, timely action.
+            </p>
+          </div>
+          <div class="badge-soft">
+            Clear · Practical · Compassionate
+          </div>
+        </div>
+
+        <div class="info-grid fade-in delay-2">
+          <article class="card">
+            <h3 class="card-title">Common signals your body might be asking for help</h3>
+            <p>
+              These points do not automatically mean cancer, but they are considered important
+              signals. A medical professional can assess whether they are harmless or need further
+              tests:
+            </p>
+            <ul style="font-size: 13px; color: var(--muted); margin-left: 18px; margin-bottom: 10px;">
+              <li>Persistent, unexplained tiredness or weight loss</li>
+              <li>A cough, hoarseness or difficulty swallowing that does not settle</li>
+              <li>New or changing lumps, especially in the breast, neck or armpit</li>
+              <li>Unusual bleeding or changes in moles or skin patches</li>
+            </ul>
+            <p class="helper-text">
+              Research shows that many people delay seeking help because they are afraid. Reaching a
+              doctor early is not overreacting; it is a calm, responsible decision.
+            </p>
+            <div class="pill-list">
+              <span class="pill pill-primary">Early conversations save time and stress</span>
+              <span class="pill">Ask questions without embarrassment</span>
+              <span class="pill">Use trusted medical sources</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Supporting someone living with cancer</h3>
+            <p>
+              Studies on caregiving show that simple, consistent support can reduce loneliness and
+              anxiety. You do not need perfect words; you only need genuine presence.
+            </p>
+            <ul style="font-size: 13px; color: var(--muted); margin-left: 18px;">
+              <li>Listen without rushing to “fix” everything</li>
+              <li>Offer practical help: meals, rides, or note-taking at appointments</li>
+              <li>Accept that energy levels and moods may change from day to day</li>
+              <li>Stay in touch – a short “thinking of you” message still matters</li>
+            </ul>
+            <div class="pill-list" style="margin-top: 10px;">
+              <span class="pill">Be present, not perfect</span>
+              <span class="pill">Respect boundaries and choices</span>
+              <span class="pill">Look after your own wellbeing too</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Real-time API section -->
+      <section class="section" id="realtime">
+        <div class="section-header fade-in">
+          <div>
+            <h2 class="section-title">Live messages of hope (real-time API)</h2>
+            <p class="section-subtitle">
+              ⭐ “A single message of hope can change the direction of someone’s day — sometimes even their life.”
+            </p>
+          
+
+        <div class="realtime-layout fade-in delay-1">
+          <div class="realtime-side">
+            <p>
+             Some days bring confidence, and some days bring quiet questions.
+In moments when strength feels distant, even a single line of encouragement can help you breathe a little easier.
+This space gently offers words that remind you of your resilience — not loud, not forceful, just steady and honest.
+            </p>
+            <p style="margin-top: 10px;">
+              Each message appears with the same intention:
+to remind you that you are not walking this path without support, and that even the smallest step forward still counts.
+
+Whether a new thought appears or a familiar one returns, every message is chosen to bring a touch of hope to your day.
+            </p>
+            <ul style="font-size: 13px; color: var(--muted); margin-left: 18px; margin-top: 10px;">
+              <li>Real-time fetch for dynamic content</li>
+              <li>Clear status messages: loading, updated, or offline</li>
+              <li>Graceful fallback so the experience remains supportive</li>
+            </ul>
+          </div>
+
+          <aside class="realtime-card" aria-live="polite">
+           
+            <div id="quoteText" class="realtime-quote">
+              Loading a gentle reminder that you matter…
+            </div>
+            <div id="quoteAuthor" class="realtime-author"></div>
+
+            <div class="realtime-meta">
+              <div class="realtime-status">
+                <span class="realtime-dot"></span>
+               
+              </div>
+              <div class="realtime-controls">
+                <button class="btn-sm" type="button" id="refreshQuoteBtn">
+                  ↻ Refresh message
+                </button>
+              </div>
+            </div>
+
+            <div id="quoteStatus" class="status-text"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Contact / Support section -->
+      <section class="section" id="contact">
+        <div class="section-header fade-in">
+          <div>
+            <h2 class="section-title">Reach out for support</h2>
+            <p>A heartfelt message can be the first step toward clarity, comfort, or courage.
+This space is created for you to express what you’re feeling — whether it’s a question, a worry, or a moment you don’t want to carry alone. class="section-subtitle">
+              
+            </p>
+          
+
+        <div class="contact-grid fade-in delay-1">
+          <div class="card">
+            <h3 class="card-title">Before you share your message</h3>
+            <p class="contact-info-item">
+             Support begins with a conversation, and that conversation can start here.
+            </p>
+            <p class="contact-info-item">
+              In You may use this space to:
+            </p>
+            <ul style="font-size: 13px; color: var(--muted); margin-left: 18px; margin-bottom: 10px;">
+              <li>Seek clarity about symptoms that have been troubling you</li>
+              <li>Understand when screening or medical guidance might be helpful</li>
+              <li>Find emotional reassurance during a difficult phase</li>
+            </ul>
+            <p class="helper-text">
+              For If your concerns feel urgent or your health feels at risk, the safest decision is always to reach your nearest hospital or emergency helpline.
+Your wellbeing deserves immediate attention, not hesitation.
+
+When you are ready, share what your heart has been holding.
+Sometimes writing the first line is the beginning of feeling lighter.
+            </p>
+          </div>
+
+          <div class="card">
+            <form id="contactForm" novalidate>
+              <div class="field">
+                <label for="name">
+                  Full name
+                  <span class="required-badge">Required</span>
+                </label>
+                <input type="text" id="name" name="name" placeholder="How may we address you?" />
+                <div id="nameError" class="error-text"></div>
+              </div>
+
+              <div class="field">
+                <label for="email">
+                  Email address
+                  <span class="required-badge">Required</span>
+                </label>
+                <input type="email" id="email" name="email" placeholder="you@example.org" />
+                <div id="emailError" class="error-text"></div>
+              </div>
+
+              <div class="field">
+                <label for="message">
+                  Your message
+                  <span class="required-badge">Required</span>
+                </label>
+                <textarea id="message" name="message" placeholder="Share what you’re experiencing or how you would like to contribute."></textarea>
+                <div id="messageError" class="error-text"></div>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn-primary">
+                  Send message <span>✉</span>
+                </button>
+                <div id="formStatus" class="form-status"></div>
+              </div>
+
+              <p class="helper-text" style="margin-top: 6px;">
+                This form is for demonstration and practice. No personal information is stored or
+                transmitted from this page.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      For real medical advice, always consult a qualified doctor or cancer specialist. This is a demo
+      awareness layout designed to encourage informed, compassionate conversations. Built with care for
+      <span>every person facing cancer and every person standing beside them.</span>
+    </footer>
+  </div>
+
+  <script>
+    // -------- Fallback quotes in case API fails --------
+    const fallbackQuotes = [
+      {
+        content: "On the days you feel small, remember that simply showing up for yourself is already an act of courage.",
+        author: "Supportive reminder"
+      },
+      {
+        content: "You do not have to be strong every minute. You only need to keep taking the next small, honest step.",
+        author: "Gentle encouragement"
+      },
+      {
+        content: "Asking for help is not a weakness; it is a decision to give your future a better chance.",
+        author: "Care perspective"
+      },
+      {
+        content: "Your story is still being written. One difficult chapter does not define the whole book.",
+        author: "Hope-focused reflection"
+      }
+    ];
+
+    function showFallbackQuote(statusElement, quoteTextElement, quoteAuthorElement) {
+      const random = fallbackQuotes[Math.floor(Math.random() * fallbackQuotes.length)];
+      quoteTextElement.textContent = random.content;
+      quoteAuthorElement.textContent = "— " + random.author;
+      statusElement.textContent = "Showing an offline inspirational message (API not reachable).";
+      statusElement.className = "status-text success";
+    }
+
+    // -------- Real-time quote using a public API --------
+    async function fetchQuote() {
+      const quoteText = document.getElementById("quoteText");
+      const quoteAuthor = document.getElementById("quoteAuthor");
+      const quoteStatus = document.getElementById("quoteStatus");
+
+      quoteStatus.textContent = "Fetching a new message of hope…";
+      quoteStatus.className = "status-text";
+      quoteAuthor.textContent = "";
+
+      // If fetch is not supported (very old browser), go straight to fallback
+      if (!window.fetch) {
+        showFallbackQuote(quoteStatus, quoteText, quoteAuthor);
+        return;
+      }
+
+      try {
+        const response = await fetch("https://api.quotable.io/random");
+
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+
+        const data = await response.json();
+        quoteText.textContent = data.content || "Keep going. You are stronger than you feel right now.";
+        quoteAuthor.textContent = data.author ? "— " + data.author : "";
+
+        quoteStatus.textContent = "Live message updated just now.";
+        quoteStatus.className = "status-text success";
+      } catch (error) {
+        console.error("Error fetching quote from API:", error);
+        // Use graceful fallback instead of a scary error message
+        showFallbackQuote(quoteStatus, quoteText, quoteAuthor);
+      }
+    }
+
+    document.getElementById("refreshQuoteBtn").addEventListener("click", fetchQuote);
+
+    // Load a quote when the page first opens
+    fetchQuote();
+
+    // -------- Contact form validation (front-end only) --------
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault(); // No backend: block actual form submission
+
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const messageInput = document.getElementById("message");
+
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const messageError = document.getElementById("messageError");
+      const formStatus = document.getElementById("formStatus");
+
+      let isValid = true;
+
+      // Reset messages
+      [nameError, emailError, messageError].forEach(el => el.textContent = "");
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+
+      if (!nameInput.value.trim()) {
+        nameError.textContent = "Please share your name so we can address you with respect.";
+        isValid = false;
+      }
+
+      const emailValue = emailInput.value.trim();
+      if (!emailValue) {
+        emailError.textContent = "An email address is required so a support team could reply to you.";
+        isValid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+        emailError.textContent = "Please enter a valid email address format.";
+        isValid = false;
+      }
+
+      if (!messageInput.value.trim()) {
+        messageError.textContent = "A short message helps others understand how to support you.";
+        isValid = false;
+      }
+
+      if (!isValid) {
+        formStatus.textContent = "Please review the highlighted fields before submitting again.";
+        formStatus.classList.add("fail");
+        return;
+      }
+
+      // If valid: show demo success message and clear fields
+      formStatus.textContent = "Thank you for sharing. In a real application, your message would now be securely forwarded to a support team.";
+      formStatus.classList.add("ok");
+
+      nameInput.value = "";
+      emailInput.value = "";
+      messageInput.value = "";
+    });
+  </script>
+</body>
+</html>
